@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/*
+  Developer Universe theme tokens for Tailwind CSS v4.
+  Use them as classes like bg-space-950, text-cyan-glow, font-display, etc.
+*/
+@theme {
+  --color-space-950: #040814;
+  --color-space-900: #070d1f;
+  --color-space-850: #0c142c;
+
+  --color-cyan-glow: #22d3ee;
+  --color-cyan-soft: #67e8f9;
+  --color-purple-nebula: #8b5cf6;
+  --color-purple-soft: #c4b5fd;
+  --color-gold-star: #f5c451;
+
+  --color-ink-primary: #f0f6ff;
+  --color-ink-secondary: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-space-950);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-space-950);
+    color: var(--color-ink-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-primary);
+    letter-spacing: -0.02em;
+  }
+
+  /* Clear, high-contrast keyboard focus outline on all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-glow);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+}
+
+/* Fluid typography helpers using clamp() so headings scale smoothly */
+.heading-hero {
+  font-size: clamp(2.25rem, 6vw + 1rem, 4.75rem);
+  line-height: 1.06;
+}
+
+.heading-page {
+  font-size: clamp(2rem, 4.5vw + 0.75rem, 3.5rem);
+  line-height: 1.1;
+}
+
+.heading-section {
+  font-size: clamp(1.5rem, 2.8vw + 0.6rem, 2.35rem);
+  line-height: 1.18;
+}
+
+.heading-card {
+  font-size: clamp(1.125rem, 1.2vw + 0.85rem, 1.375rem);
+  line-height: 1.3;
+}
+
+/* Subtle cosmic backdrop (later a Three.js <Canvas> can sit right above this layer) */
+.universe-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-space-950);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(34, 211, 238, 0.14), transparent 38%),
+    radial-gradient(circle at 84% 12%, rgba(139, 92, 246, 0.16), transparent 40%),
+    radial-gradient(circle at 72% 82%, rgba(245, 196, 81, 0.08), transparent 34%),
+    radial-gradient(circle at 20% 78%, rgba(34, 211, 238, 0.08), transparent 36%);
+}
+
+/* Lightweight CSS starfield layer */
+.universe-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 24%, rgba(240, 246, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 28% 68%, rgba(103, 232, 249, 0.75), transparent),
+    radial-gradient(1px 1px at 42% 14%, rgba(240, 246, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 56% 52%, rgba(196, 181, 253, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 74% 26%, rgba(240, 246, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 88% 72%, rgba(245, 196, 81, 0.7), transparent),
+    radial-gradient(1px 1px at 66% 86%, rgba(240, 246, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 8% 88%, rgba(103, 232, 249, 0.65), transparent),
+    radial-gradient(1px 1px at 94% 38%, rgba(240, 246, 255, 0.8), transparent);
+  background-size: 320px 320px;
+}
+
+/* Hero fallback backdrop (CSS-only starfield + soft cyan/purple glows) */
+.hero-nebula {
+  background-color: var(--color-space-950);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 22% 28%, rgba(34, 211, 238, 0.2), transparent 65%),
+    radial-gradient(ellipse 55% 48% at 78% 24%, rgba(139, 92, 246, 0.22), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 62% 82%, rgba(245, 196, 81, 0.08), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(7, 13, 31, 0.9), transparent 70%);
+}
+
+.hero-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(240, 246, 255, 0.92), transparent),
+    radial-gradient(1px 1px at 26% 74%, rgba(103, 232, 249, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 38% 12%, rgba(240, 246, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 49% 46%, rgba(196, 181, 253, 0.85), transparent),
+    radial-gradient(2px 2px at 64% 18%, rgba(240, 246, 255, 0.95), transparent),
+    radial-gradient(1px 1px at 76% 64%, rgba(245, 196, 81, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 88% 32%, rgba(103, 232, 249, 0.8), transparent),
+    radial-gradient(1px 1px at 18% 54%, rgba(240, 246, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 82% 86%, rgba(196, 181, 253, 0.75), transparent),
+    radial-gradient(1px 1px at 92% 70%, rgba(240, 246, 255, 0.8), transparent);
+  background-size: 280px 280px;
+}
+
+.hero-stars-far {
+  background-image:
+    radial-gradient(1px 1px at 9% 38%, rgba(240, 246, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 33% 88%, rgba(240, 246, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 57% 29%, rgba(103, 232, 249, 0.55), transparent),
+    radial-gradient(1px 1px at 71% 77%, rgba(240, 246, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 95% 15%, rgba(196, 181, 253, 0.55), transparent);
+  background-size: 190px 190px;
+}
+
+/* Short CSS-only fade-up entrance for Hero content */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-fade-up {
+  opacity: 0;
+  animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 160ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 320ms;
+}
+
+/* Subtle pulsing glow for the "Open to opportunities" status dot */
+@keyframes status-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 211, 238, 0);
+  }
+}
+
+.status-dot-pulse {
+  animation: status-dot-pulse 2.2s ease-in-out infinite;
+}
+
+/* Reusable translucent glass surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(12, 20, 44, 0.72) 0%,
+    rgba(7, 13, 31, 0.58) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px -24px rgba(2, 6, 23, 0.9);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.22),
+    0 16px 42px -24px rgba(34, 211, 238, 0.45);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.24),
+    0 16px 42px -24px rgba(139, 92, 246, 0.45);
+}
+
+.glow-gold {
+  box-shadow:
+    0 0 0 1px rgba(245, 196, 81, 0.24),
+    0 16px 42px -24px rgba(245, 196, 81, 0.35);
+}
+
+/* Keyboard skip link (hidden until focused) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 60;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-cyan-glow);
+  color: var(--color-space-950);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Respect user motion preferences across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-fade-up {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .status-dot-pulse {
+    animation: none;
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

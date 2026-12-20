@@ -1,0 +1,3 @@
+# Netlify SPA rewrite so React Router routes (e.g. /projects/cinevault)
+# serve index.html on page refresh instead of a 404.
+/*    /index.html   200

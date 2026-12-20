@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Vishnu V B — Frontend Developer | Aspiring MERN Stack Developer">
+  <!--
+    Placeholder social preview image (1200x630).
+    TIP: Before deploying, replace or export this as /public/og-image.png (1200x630 PNG)
+    because LinkedIn, X/Twitter, and WhatsApp support PNG/JPG more reliably than SVG.
+  -->
+  <defs>
+    <radialGradient id="cyanGlow" cx="20%" cy="25%" r="48%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#040814" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="purpleGlow" cx="82%" cy="22%" r="46%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#040814" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="60%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#040814" />
+  <rect width="1200" height="630" fill="url(#cyanGlow)" />
+  <rect width="1200" height="630" fill="url(#purpleGlow)" />
+
+  <!-- Subtle stars -->
+  <circle cx="140" cy="120" r="2" fill="#f0f6ff" opacity="0.8" />
+  <circle cx="290" cy="480" r="1.8" fill="#67e8f9" opacity="0.7" />
+  <circle cx="960" cy="140" r="2.2" fill="#c4b5fd" opacity="0.75" />
+  <circle cx="1050" cy="420" r="1.8" fill="#f5c451" opacity="0.75" />
+  <circle cx="880" cy="520" r="1.5" fill="#f0f6ff" opacity="0.65" />
+
+  <!-- Glass card frame -->
+  <rect x="88" y="88" width="1024" height="454" rx="28" fill="#070d1f" fill-opacity="0.72" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Monogram badge -->
+  <rect x="148" y="156" width="68" height="68" rx="16" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="2" />
+  <text x="182" y="200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#67e8f9">VB</text>
+
+  <!-- Main text -->
+  <text x="148" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="76" font-weight="700" letter-spacing="-2" fill="#f0f6ff">Vishnu V B</text>
+  <rect x="148" y="338" width="220" height="3" rx="1.5" fill="url(#lineGrad)" />
+  <text x="148" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="500" fill="#67e8f9">Frontend Developer | Aspiring MERN Stack Developer</text>
+  <text x="148" y="454" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#94a3b8">Beyond Code. Into Creativity.  •  Tamil Nadu, India</text>
+</svg>
